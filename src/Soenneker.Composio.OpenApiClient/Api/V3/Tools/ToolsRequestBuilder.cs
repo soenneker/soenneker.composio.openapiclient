@@ -138,7 +138,7 @@ namespace Soenneker.Composio.OpenApiClient.Api.V3.Tools
             [QueryParameter("auth_config_ids")]
             public string AuthConfigIds { get; set; }
 #endif
-            /// <summary>Cursor for pagination. The cursor is a base64 encoded string of the page and limit. The page is the page number and the limit is the number of items per page. The cursor is used to paginate through the items. The cursor is not required for the first page.</summary>
+            /// <summary>Opaque cursor for the next page: pass back the `next_cursor` of the previous response. Omit it for the first page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursor")]
