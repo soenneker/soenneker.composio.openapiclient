@@ -113,7 +113,7 @@ namespace Soenneker.Composio.OpenApiClient.Api.V3.Tool_router.Session.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Composio.OpenApiClient.Models.GetToolRouterSessionBySessionId200Response>(requestInfo, global::Soenneker.Composio.OpenApiClient.Models.GetToolRouterSessionBySessionId200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
+        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Send null for any nullable setting to remove its override and restore its default. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionId200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -171,7 +171,7 @@ namespace Soenneker.Composio.OpenApiClient.Api.V3.Tool_router.Session.Item
             return requestInfo;
         }
         /// <summary>
-        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
+        /// Partially updates the configuration of an existing tool router session. Only the fields provided in the request body will be updated. Send null for any nullable setting to remove its override and restore its default. Uses optimistic concurrency control to prevent lost updates. The previous config is stored in config history.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

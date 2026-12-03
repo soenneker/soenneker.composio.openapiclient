@@ -30,8 +30,6 @@ namespace Soenneker.Composio.OpenApiClient.Models
             else if (parseNode.GetChildNode("logo_url") is { } nullNodeLogoUrl && nullNodeLogoUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogoUrl = null;
             if (parseNode.GetChildNode("log_visibility_setting") is null) { _explicitNullValueLogVisibilitySetting = default!; _explicitNullProperties?.Remove("log_visibility_setting"); }
             else if (parseNode.GetChildNode("log_visibility_setting") is { } nullNodeLogVisibilitySetting && nullNodeLogVisibilitySetting.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogVisibilitySetting = null;
-            if (parseNode.GetChildNode("mask_secret_keys_in_connected_account") is null) { _explicitNullValueMaskSecretKeysInConnectedAccount = default!; _explicitNullProperties?.Remove("mask_secret_keys_in_connected_account"); }
-            else if (parseNode.GetChildNode("mask_secret_keys_in_connected_account") is { } nullNodeMaskSecretKeysInConnectedAccount && nullNodeMaskSecretKeysInConnectedAccount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaskSecretKeysInConnectedAccount = null;
             if (parseNode.GetChildNode("oauth_callback_verifier_url") is null) { _explicitNullValueOauthCallbackVerifierUrl = default!; _explicitNullProperties?.Remove("oauth_callback_verifier_url"); }
             else if (parseNode.GetChildNode("oauth_callback_verifier_url") is { } nullNodeOauthCallbackVerifierUrl && nullNodeOauthCallbackVerifierUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OauthCallbackVerifierUrl = null;
             if (parseNode.GetChildNode("signed_url_file_expiry_in_seconds") is null) { _explicitNullValueSignedUrlFileExpiryInSeconds = default!; _explicitNullProperties?.Remove("signed_url_file_expiry_in_seconds"); }
@@ -76,9 +74,6 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>The log_visibility_setting property</summary>
         public global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigLogVisibilitySetting? LogVisibilitySetting { get => _explicitNullValueLogVisibilitySetting; set { _explicitNullValueLogVisibilitySetting = value; AdditionalData?.Remove("log_visibility_setting"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("log_visibility_setting"); else _explicitNullProperties?.Remove("log_visibility_setting"); } }
         private global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigLogVisibilitySetting? _explicitNullValueLogVisibilitySetting = default!;
-        /// <summary>The mask_secret_keys_in_connected_account property</summary>
-        public bool? MaskSecretKeysInConnectedAccount { get => _explicitNullValueMaskSecretKeysInConnectedAccount; set { _explicitNullValueMaskSecretKeysInConnectedAccount = value; AdditionalData?.Remove("mask_secret_keys_in_connected_account"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mask_secret_keys_in_connected_account"); else _explicitNullProperties?.Remove("mask_secret_keys_in_connected_account"); } }
-        private bool? _explicitNullValueMaskSecretKeysInConnectedAccount = default!;
         /// <summary>Developer-hosted OAuth callback verifier URL. Setting it enables per-user callback identity verification; null disables it. Must be https and pass SSRF checks.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -128,7 +123,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "enable_instant", n => { EnableInstant = n.GetBoolValue(); } },
@@ -136,7 +131,6 @@ namespace Soenneker.Composio.OpenApiClient.Models
                 { "is_composio_link_enabled_for_managed_auth", n => { IsComposioLinkEnabledForManagedAuth = n.GetBoolValue(); } },
                 { "log_visibility_setting", n => { var parsed = n.GetEnumValue<global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigLogVisibilitySetting>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueLogVisibilitySetting = default; _explicitNullProperties?.Remove("log_visibility_setting"); AdditionalData["log_visibility_setting"] = unknown; } else { LogVisibilitySetting = parsed; AdditionalData.Remove("log_visibility_setting"); } } },
                 { "logo_url", n => { LogoUrl = n.GetStringValue(); } },
-                { "mask_secret_keys_in_connected_account", n => { MaskSecretKeysInConnectedAccount = n.GetBoolValue(); } },
                 { "oauth_callback_verifier_url", n => { OauthCallbackVerifierUrl = n.GetStringValue(); } },
                 { "signed_url_file_expiry_in_seconds", n => { SignedUrlFileExpiryInSeconds = n.GetDoubleValue(); } },
                 { "theme", n => { Theme = n.GetObjectValue<global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigTheme>(global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigTheme.CreateFromDiscriminatorValue); } },
@@ -156,7 +150,6 @@ namespace Soenneker.Composio.OpenApiClient.Models
             writer.WriteBoolValue("is_composio_link_enabled_for_managed_auth", IsComposioLinkEnabledForManagedAuth);
             writer.WriteStringValue("logo_url", LogoUrl);
             writer.WriteEnumValue<global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigLogVisibilitySetting>("log_visibility_setting", LogVisibilitySetting);
-            writer.WriteBoolValue("mask_secret_keys_in_connected_account", MaskSecretKeysInConnectedAccount);
             writer.WriteStringValue("oauth_callback_verifier_url", OauthCallbackVerifierUrl);
             writer.WriteDoubleValue("signed_url_file_expiry_in_seconds", SignedUrlFileExpiryInSeconds);
             writer.WriteObjectValue<global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigTheme>("theme", Theme);

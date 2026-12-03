@@ -28,7 +28,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>When true, enables multi-account mode for this session. When not set, falls back to org/project-level configuration.</summary>
         public bool? Enable { get => _explicitNullValueEnable; set { _explicitNullValueEnable = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable"); else _explicitNullProperties?.Remove("enable"); } }
         private bool? _explicitNullValueEnable = default!;
-        /// <summary>Maximum number of connected accounts allowed per toolkit. Must be between 2 and 10.</summary>
+        /// <summary>Maximum number of connected accounts allowed per toolkit. Must be between 2 and 10. Send null to restore the default of five.</summary>
         public int? MaxAccountsPerToolkit { get => _explicitNullValueMaxAccountsPerToolkit; set { _explicitNullValueMaxAccountsPerToolkit = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_accounts_per_toolkit"); else _explicitNullProperties?.Remove("max_accounts_per_toolkit"); } }
         private int? _explicitNullValueMaxAccountsPerToolkit = default!;
         /// <summary>When true, the agent must explicitly select which account to use. When false (default), the first/default account is used automatically.</summary>

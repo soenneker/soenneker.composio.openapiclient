@@ -31,13 +31,13 @@ namespace Soenneker.Composio.OpenApiClient.Models
             else if (parseNode.GetChildNode("submit_feedback") is { } nullNodeSubmitFeedback && nullNodeSubmitFeedback.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SubmitFeedback = null;
         }
 
-        /// <summary>Set to true to stop tool search from returning cached plans (recommended_plan_steps, known_pitfalls, reference_workbench_snippets) in this session, false to return them again. Unlike fast_mode, tool search quality is unaffected.</summary>
+        /// <summary>Set to true to stop tool search from returning cached plans (recommended_plan_steps, known_pitfalls, reference_workbench_snippets) in this session, false to return them again, or null to remove the override. Unlike fast_mode, tool search quality is unaffected.</summary>
         public bool? DisablePlanSearch { get => _explicitNullValueDisablePlanSearch; set { _explicitNullValueDisablePlanSearch = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_plan_search"); else _explicitNullProperties?.Remove("disable_plan_search"); } }
         private bool? _explicitNullValueDisablePlanSearch = default!;
-        /// <summary>Fast mode reduces search latency. It is experimental, so tool search quality may be affected.</summary>
+        /// <summary>Fast mode reduces search latency. It is experimental, so tool search quality may be affected. Send null to remove the override.</summary>
         public bool? FastMode { get => _explicitNullValueFastMode; set { _explicitNullValueFastMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fast_mode"); else _explicitNullProperties?.Remove("fast_mode"); } }
         private bool? _explicitNullValueFastMode = default!;
-        /// <summary>Experimental base URL override for connection link redirects created from this tool-router session. When set, link creation returns `${link_url_overwrite}/link/{link_token}` instead of the default Composio Connect base URL. Use only when your integration needs links to open through a custom Connect host.</summary>
+        /// <summary>Experimental base URL override for connection link redirects created from this tool-router session. When set, link creation returns `${link_url_overwrite}/link/{link_token}` instead of the default Composio Connect base URL. Use only when your integration needs links to open through a custom Connect host. Send null to remove it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LinkUrlOverwrite { get => _explicitNullValueLinkUrlOverwrite; set { _explicitNullValueLinkUrlOverwrite = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("link_url_overwrite"); else _explicitNullProperties?.Remove("link_url_overwrite"); } }
@@ -50,7 +50,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>What session MCP does with a tool call that needs approval when the MCP client can&apos;t ask the user. deny (default) rejects the call; allow runs it without approval.</summary>
         public global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionIdRequestExperimentalNoElicitationSupportFallback? NoElicitationSupportFallback { get => _explicitNullValueNoElicitationSupportFallback; set { _explicitNullValueNoElicitationSupportFallback = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("no_elicitation_support_fallback"); else _explicitNullProperties?.Remove("no_elicitation_support_fallback"); } }
         private global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionIdRequestExperimentalNoElicitationSupportFallback? _explicitNullValueNoElicitationSupportFallback = default!;
-        /// <summary>Per-tool elicitation permission config. Replaces the stored block when provided.</summary>
+        /// <summary>Per-tool elicitation permission config. Replaces the stored block when provided. Send null to remove it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionIdRequestExperimentalPermissions? Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
@@ -60,7 +60,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
         public global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionIdRequestExperimentalPermissions Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
         private global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionIdRequestExperimentalPermissions _explicitNullValuePermissions = default!;
 #endif
-        /// <summary>Exposes the COMPOSIO_SUBMIT_FEEDBACK helper tool in this session so the agent can report tool executions with empty, incorrect, or failed results. Replaces the stored block when provided; `enable` is required when the block is sent.</summary>
+        /// <summary>Exposes the COMPOSIO_SUBMIT_FEEDBACK helper tool in this session so the agent can report tool executions with empty, incorrect, or failed results. Replaces the stored block when provided; `enable` is required when the block is sent. Send null to remove the block.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Composio.OpenApiClient.Models.PatchToolRouterSessionBySessionIdRequestExperimentalSubmitFeedback? SubmitFeedback { get => _explicitNullValueSubmitFeedback; set { _explicitNullValueSubmitFeedback = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("submit_feedback"); else _explicitNullProperties?.Remove("submit_feedback"); } }

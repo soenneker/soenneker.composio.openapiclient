@@ -27,7 +27,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_wait_for_connections") is { } nullNodeEnableWaitForConnections && nullNodeEnableWaitForConnections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableWaitForConnections = null;
         }
 
-        /// <summary>The URL to redirect to after a user completes authentication for a connected account. This allows you to handle the auth callback in your own application.</summary>
+        /// <summary>The URL to redirect to after a user completes authentication for a connected account. This allows you to handle the auth callback in your own application. Send null to remove it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CallbackUrl { get => _explicitNullValueCallbackUrl; set { _explicitNullValueCallbackUrl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callback_url"); else _explicitNullProperties?.Remove("callback_url"); } }
@@ -37,10 +37,10 @@ namespace Soenneker.Composio.OpenApiClient.Models
         public string CallbackUrl { get => _explicitNullValueCallbackUrl; set { _explicitNullValueCallbackUrl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callback_url"); else _explicitNullProperties?.Remove("callback_url"); } }
         private string _explicitNullValueCallbackUrl = default!;
 #endif
-        /// <summary>Whether to enable the connection manager for automatic connection handling. If true, we will provide a tool your agent can use to initiate connections to toolkits if it doesnt exist. If set to false, then you have to manage connections manually.</summary>
+        /// <summary>Whether to enable the connection manager for automatic connection handling. If true, we will provide a tool your agent can use to initiate connections to toolkits if it doesnt exist. If set to false, then you have to manage connections manually. Send null to restore the default (true).</summary>
         public bool? Enable { get => _explicitNullValueEnable; set { _explicitNullValueEnable = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable"); else _explicitNullProperties?.Remove("enable"); } }
         private bool? _explicitNullValueEnable = default!;
-        /// <summary>Enable the &quot;remove&quot; action in COMPOSIO_MANAGE_CONNECTIONS to allow deleting connected accounts. Default true.</summary>
+        /// <summary>Enable the &quot;remove&quot; action in COMPOSIO_MANAGE_CONNECTIONS to allow deleting connected accounts. Defaults to true. Send null to restore the default.</summary>
         public bool? EnableConnectionRemoval { get => _explicitNullValueEnableConnectionRemoval; set { _explicitNullValueEnableConnectionRemoval = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enable_connection_removal"); else _explicitNullProperties?.Remove("enable_connection_removal"); } }
         private bool? _explicitNullValueEnableConnectionRemoval = default!;
         /// <summary>When true, the COMPOSIO_WAIT_FOR_CONNECTIONS tool is available for agents to poll connection status after sharing auth URLs. Default is false (disabled). May not work reliably with GPT models.</summary>
