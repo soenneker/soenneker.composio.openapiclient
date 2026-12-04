@@ -31,7 +31,8 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>The allow_all_users property</summary>
         public bool? AllowAllUsers { get => _explicitNullValueAllowAllUsers; set { _explicitNullValueAllowAllUsers = value; AdditionalData?.Remove("allow_all_users"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_all_users"); else _explicitNullProperties?.Remove("allow_all_users"); } }
         private bool? _explicitNullValueAllowAllUsers = default!;
-        /// <summary>The allowed_user_ids property</summary>
+        /// <summary>Deprecated: this list will no longer be returned in responses. You can still set it on create and update.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AllowedUserIds { get => _explicitNullValueAllowedUserIds; set { _explicitNullValueAllowedUserIds = value; AdditionalData?.Remove("allowed_user_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_user_ids"); else _explicitNullProperties?.Remove("allowed_user_ids"); } }
@@ -41,7 +42,8 @@ namespace Soenneker.Composio.OpenApiClient.Models
         public List<string> AllowedUserIds { get => _explicitNullValueAllowedUserIds; set { _explicitNullValueAllowedUserIds = value; AdditionalData?.Remove("allowed_user_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_user_ids"); else _explicitNullProperties?.Remove("allowed_user_ids"); } }
         private List<string> _explicitNullValueAllowedUserIds = default!;
 #endif
-        /// <summary>The not_allowed_user_ids property</summary>
+        /// <summary>Deprecated: this list will no longer be returned in responses. You can still set it on create and update.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? NotAllowedUserIds { get => _explicitNullValueNotAllowedUserIds; set { _explicitNullValueNotAllowedUserIds = value; AdditionalData?.Remove("not_allowed_user_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("not_allowed_user_ids"); else _explicitNullProperties?.Remove("not_allowed_user_ids"); } }

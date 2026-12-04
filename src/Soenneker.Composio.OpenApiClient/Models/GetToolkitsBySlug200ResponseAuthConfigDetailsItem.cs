@@ -18,6 +18,8 @@ namespace Soenneker.Composio.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("all_scopes") is null) { _explicitNullValueAllScopes = default!; _explicitNullProperties?.Remove("all_scopes"); }
+            else if (parseNode.GetChildNode("all_scopes") is { } nullNodeAllScopes && nullNodeAllScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllScopes = null;
             if (parseNode.GetChildNode("auth_hint_url") is null) { _explicitNullValueAuthHintUrl = default!; _explicitNullProperties?.Remove("auth_hint_url"); }
             else if (parseNode.GetChildNode("auth_hint_url") is { } nullNodeAuthHintUrl && nullNodeAuthHintUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthHintUrl = null;
             if (parseNode.GetChildNode("deprecated_auth_provider_details") is null) { _explicitNullValueDeprecatedAuthProviderDetails = default!; _explicitNullProperties?.Remove("deprecated_auth_provider_details"); }
@@ -38,6 +40,16 @@ namespace Soenneker.Composio.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Every scope in this auth scheme&apos;s scope catalog. Null when the auth scheme has no scope catalog: not added for this toolkit yet, or the auth scheme has no scopes. An empty array means the catalog has no scopes. GET /api/v3.1/toolkits/{toolkit_slug}/scopes returns each scope&apos;s description and grant conditions.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AllScopes { get => _explicitNullValueAllScopes; set { _explicitNullValueAllScopes = value; AdditionalData?.Remove("all_scopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("all_scopes"); else _explicitNullProperties?.Remove("all_scopes"); } }
+        private List<string>? _explicitNullValueAllScopes = default!;
+#nullable restore
+#else
+        public List<string> AllScopes { get => _explicitNullValueAllScopes; set { _explicitNullValueAllScopes = value; AdditionalData?.Remove("all_scopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("all_scopes"); else _explicitNullProperties?.Remove("all_scopes"); } }
+        private List<string> _explicitNullValueAllScopes = default!;
+#endif
         /// <summary>URL to a page where users can obtain or configure credentials for this authentication method</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -128,8 +140,9 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "all_scopes", n => { AllScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "auth_hint_url", n => { AuthHintUrl = n.GetStringValue(); } },
                 { "deprecated_auth_provider_details", n => { DeprecatedAuthProviderDetails = n.GetObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetToolkitsBySlug200ResponseAuthConfigDetailsItemDeprecatedAuthProviderDetails>(global::Soenneker.Composio.OpenApiClient.Models.GetToolkitsBySlug200ResponseAuthConfigDetailsItemDeprecatedAuthProviderDetails.CreateFromDiscriminatorValue); } },
                 { "fields", n => { Fields = n.GetObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetToolkitsBySlug200ResponseAuthConfigDetailsItemFields>(global::Soenneker.Composio.OpenApiClient.Models.GetToolkitsBySlug200ResponseAuthConfigDetailsItemFields.CreateFromDiscriminatorValue); } },
@@ -147,6 +160,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("all_scopes", AllScopes);
             writer.WriteStringValue("auth_hint_url", AuthHintUrl);
             writer.WriteObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetToolkitsBySlug200ResponseAuthConfigDetailsItemDeprecatedAuthProviderDetails>("deprecated_auth_provider_details", DeprecatedAuthProviderDetails);
             writer.WriteObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetToolkitsBySlug200ResponseAuthConfigDetailsItemFields>("fields", Fields);

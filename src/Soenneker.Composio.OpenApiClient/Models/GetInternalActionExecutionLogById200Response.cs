@@ -23,6 +23,8 @@ namespace Soenneker.Composio.OpenApiClient.Models
             else if (parseNode.GetChildNode("actionLogId") is { } nullNodeActionLogId && nullNodeActionLogId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActionLogId = null;
             if (parseNode.GetChildNode("app") is null) { _explicitNullValueApp = default!; _explicitNullProperties?.Remove("app"); }
             else if (parseNode.GetChildNode("app") is { } nullNodeApp && nullNodeApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) App = null;
+            if (parseNode.GetChildNode("authConfigId") is null) { _explicitNullValueAuthConfigId = default!; _explicitNullProperties?.Remove("authConfigId"); }
+            else if (parseNode.GetChildNode("authConfigId") is { } nullNodeAuthConfigId && nullNodeAuthConfigId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthConfigId = null;
             if (parseNode.GetChildNode("connection") is null) { _explicitNullValueConnection = default!; _explicitNullProperties?.Remove("connection"); }
             else if (parseNode.GetChildNode("connection") is { } nullNodeConnection && nullNodeConnection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Connection = null;
             if (parseNode.GetChildNode("credentialSource") is null) { _explicitNullValueCredentialSource = default!; _explicitNullProperties?.Remove("credentialSource"); }
@@ -84,6 +86,16 @@ namespace Soenneker.Composio.OpenApiClient.Models
 #else
         public global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseApp App { get => _explicitNullValueApp; set { _explicitNullValueApp = value; AdditionalData?.Remove("app"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("app"); else _explicitNullProperties?.Remove("app"); } }
         private global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseApp _explicitNullValueApp = default!;
+#endif
+        /// <summary>The `ac_` id of the connected account&apos;s auth config; absent when the call used none</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AuthConfigId { get => _explicitNullValueAuthConfigId; set { _explicitNullValueAuthConfigId = value; AdditionalData?.Remove("authConfigId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authConfigId"); else _explicitNullProperties?.Remove("authConfigId"); } }
+        private string? _explicitNullValueAuthConfigId = default!;
+#nullable restore
+#else
+        public string AuthConfigId { get => _explicitNullValueAuthConfigId; set { _explicitNullValueAuthConfigId = value; AdditionalData?.Remove("authConfigId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authConfigId"); else _explicitNullProperties?.Remove("authConfigId"); } }
+        private string _explicitNullValueAuthConfigId = default!;
 #endif
         /// <summary>The connection property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -220,11 +232,12 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "actionId", n => { ActionId = n.GetStringValue(); } },
                 { "actionLogId", n => { ActionLogId = n.GetStringValue(); } },
                 { "app", n => { App = n.GetObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseApp>(global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseApp.CreateFromDiscriminatorValue); } },
+                { "authConfigId", n => { AuthConfigId = n.GetStringValue(); } },
                 { "connection", n => { Connection = n.GetObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseConnection>(global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseConnection.CreateFromDiscriminatorValue); } },
                 { "credentialSource", n => { var parsed = n.GetEnumValue<global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseCredentialSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCredentialSource = default; _explicitNullProperties?.Remove("credentialSource"); AdditionalData["credentialSource"] = unknown; } else { CredentialSource = parsed; AdditionalData.Remove("credentialSource"); } } },
                 { "endTime", n => { EndTime = n.GetDoubleValue(); } },
@@ -251,6 +264,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
             writer.WriteStringValue("actionId", ActionId);
             writer.WriteStringValue("actionLogId", ActionLogId);
             writer.WriteObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseApp>("app", App);
+            writer.WriteStringValue("authConfigId", AuthConfigId);
             writer.WriteObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseConnection>("connection", Connection);
             writer.WriteEnumValue<global::Soenneker.Composio.OpenApiClient.Models.GetInternalActionExecutionLogById200ResponseCredentialSource>("credentialSource", CredentialSource);
             writer.WriteDoubleValue("endTime", EndTime);
