@@ -3071,7 +3071,7 @@
             }
           },
           "403": {
-            "description": "Forbidden. API key regeneration is not enabled for this organization, or the org API key\u0027s owner is not an org admin.",
+            "description": "Forbidden. API key regeneration is not enabled for this organization, the org API key\u0027s owner is not an org admin, or the project is the organization\u0027s consumer project, which cannot hold developer API keys.",
             "content": {
               "application/json": {
                 "schema": {
