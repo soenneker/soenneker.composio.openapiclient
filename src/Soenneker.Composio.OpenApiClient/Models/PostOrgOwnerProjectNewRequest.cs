@@ -31,7 +31,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>IPv4 or IPv6 addresses allowed to use the project API key. Requires should_create_api_key to be true. Omit to allow requests from any IP address.</summary>
+        /// <summary>IPv4 or IPv6 addresses allowed to use the project API key, at most 1024. Requires should_create_api_key to be true. Omit to allow requests from any IP address.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ApiKeyAllowedIps { get => _explicitNullValueApiKeyAllowedIps; set { _explicitNullValueApiKeyAllowedIps = value; AdditionalData?.Remove("api_key_allowed_ips"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("api_key_allowed_ips"); else _explicitNullProperties?.Remove("api_key_allowed_ips"); } }

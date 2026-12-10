@@ -1086,7 +1086,12 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PostCliRealtimeAuthRequest"
+                "$ref": "#/components/schemas/PostCliRealtimeAuthJsonRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PostCliRealtimeAuthXWwwFormUrlencodedRequestRequestBody"
               }
             }
           }
@@ -11334,6 +11339,23 @@
           }
         }
       },
+      "PostCliRealtimeAuthJsonRequest": {
+        "required": [
+          "channel_name",
+          "socket_id"
+        ],
+        "type": "object",
+        "properties": {
+          "channel_name": {
+            "type": "string",
+            "description": "The channel name to authenticate for"
+          },
+          "socket_id": {
+            "type": "string",
+            "description": "The socket ID for Pusher authentication"
+          }
+        }
+      },
       "ComposioManagedAuthConfigCreateCredentialsScopes": {
         "anyOf": [
           {
@@ -12782,23 +12804,6 @@
           }
         }
       },
-      "PostCliRealtimeAuthRequest": {
-        "required": [
-          "channel_name",
-          "socket_id"
-        ],
-        "type": "object",
-        "properties": {
-          "channel_name": {
-            "type": "string",
-            "description": "The channel name to authenticate for"
-          },
-          "socket_id": {
-            "type": "string",
-            "description": "The socket ID for Pusher authentication"
-          }
-        }
-      },
       "PostCliRealtimeAuth200Response": {
         "required": [
           "auth"
@@ -13501,7 +13506,7 @@
               "type": "string",
               "x-client-original-format": "ip"
             },
-            "description": "IPv4 or IPv6 addresses allowed to use the project API key. Requires should_create_api_key to be true. Omit to allow requests from any IP address.",
+            "description": "IPv4 or IPv6 addresses allowed to use the project API key, at most 1024. Requires should_create_api_key to be true. Omit to allow requests from any IP address.",
             "example": [
               "203.0.113.10"
             ]
@@ -16831,6 +16836,9 @@
             "description": "List of toolkits with their changelogs"
           }
         }
+      },
+      "PostCliRealtimeAuthXWwwFormUrlencodedRequestRequestBody": {
+        "type": "object"
       },
       "GetToolsEnum200ResponseSchema": {
         "type": "array",
@@ -86888,6 +86896,9 @@
           "description": "The session hooks that ran on this call, each with its result. Omitted when none applied."
         }
       }
+    },
+    "PostCliRealtimeAuthXWwwFormUrlencodedRequest": {
+      "type": "object"
     },
     "DefaultAuthConfigUpdateScopes": {
       "anyOf": [
