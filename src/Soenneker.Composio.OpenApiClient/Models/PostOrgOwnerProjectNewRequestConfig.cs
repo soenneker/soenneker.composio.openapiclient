@@ -87,7 +87,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>The signed_url_file_expiry_in_seconds property</summary>
         public double? SignedUrlFileExpiryInSeconds { get => _explicitNullValueSignedUrlFileExpiryInSeconds; set { _explicitNullValueSignedUrlFileExpiryInSeconds = value; AdditionalData?.Remove("signed_url_file_expiry_in_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signed_url_file_expiry_in_seconds"); else _explicitNullProperties?.Remove("signed_url_file_expiry_in_seconds"); } }
         private double? _explicitNullValueSignedUrlFileExpiryInSeconds = default!;
-        /// <summary>Link-auth theme for the hosted connect page. Opaque to the API; the dashboard owns the token vocabulary and all value validation.</summary>
+        /// <summary>Theme of the hosted Connect Link page. Design it in the Composio dashboard under project Settings → White Labeling, switch the theme editor to JSON, click Copy for API, and send the copied JSON unchanged. Treat the value as opaque. A theme that is invalid or fails the contrast check renders as the default theme. Requires a paid plan.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Composio.OpenApiClient.Models.PostOrgOwnerProjectNewRequestConfigTheme? Theme { get => _explicitNullValueTheme; set { _explicitNullValueTheme = value; AdditionalData?.Remove("theme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("theme"); else _explicitNullProperties?.Remove("theme"); } }
