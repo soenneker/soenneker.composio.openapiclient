@@ -3886,7 +3886,7 @@
     "/api/v3/webhook_endpoints": {
       "post": {
         "tags": [
-          "Webhook Endpoints"
+          "Provider Webhook Endpoints"
         ],
         "summary": "Create webhook endpoint",
         "description": "Creates a shared webhook endpoint for a toolkit \u002B OAuth app \u002B project. Returns the webhook URL that the customer registers in their app dashboard. Idempotent \u2014 returns existing endpoint if one already exists for this toolkit \u002B client_id \u002B project.",
@@ -3976,7 +3976,7 @@
       },
       "get": {
         "tags": [
-          "Webhook Endpoints"
+          "Provider Webhook Endpoints"
         ],
         "summary": "List webhook endpoints",
         "description": "Lists webhook endpoints for the authenticated project, optionally filtered by toolkit.",
@@ -4034,7 +4034,7 @@
     "/api/v3/webhook_endpoints/{nanoId}": {
       "get": {
         "tags": [
-          "Webhook Endpoints"
+          "Provider Webhook Endpoints"
         ],
         "summary": "Get webhook endpoint",
         "description": "Retrieves a single webhook endpoint. Secret values are redacted. Use GET /webhook_endpoints/schema to discover field definitions.",
@@ -4111,7 +4111,7 @@
       },
       "post": {
         "tags": [
-          "Webhook Endpoints"
+          "Provider Webhook Endpoints"
         ],
         "summary": "Put webhook endpoint configuration",
         "description": "Full replacement of webhook endpoint configuration. All required setup fields must be provided. Use PATCH to update individual fields.",
@@ -4197,7 +4197,7 @@
       },
       "patch": {
         "tags": [
-          "Webhook Endpoints"
+          "Provider Webhook Endpoints"
         ],
         "summary": "Update webhook endpoint configuration",
         "description": "Updates app-specific secrets and credentials. Uses merge semantics \u2014 only included fields are updated; omitted fields are preserved. Can be called on active endpoints (e.g., to rotate a signing secret).",
@@ -86616,12 +86616,12 @@
       "description": "Webhook configuration"
     },
     {
-      "name": "Webhook Endpoints",
-      "description": "Per-OAuth-app webhook ingress endpoints. Inbound URLs the provider posts to, plus signing secret storage and verification."
+      "name": "Provider Webhook Endpoints",
+      "description": "The URL a provider (e.g. Slack, GitHub) delivers webhook events to \u2014 provider \u2192 Composio. One per OAuth app; stores the signing secret Composio uses to verify incoming requests."
     },
     {
       "name": "Webhook Subscriptions",
-      "description": "Webhook delivery subscriptions. Outbound URLs Composio posts trigger events to, plus signing secret rotation and event-type filters."
+      "description": "The URL Composio delivers trigger events to \u2014 Composio \u2192 your application. One per project; supports event-type filters and signing-secret rotation."
     },
     {
       "name": "Team",
