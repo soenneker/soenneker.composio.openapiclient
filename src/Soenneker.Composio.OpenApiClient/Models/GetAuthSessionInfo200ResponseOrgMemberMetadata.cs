@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Composio.OpenApiClient.Models
 {
     /// <summary>
-    /// User metadata (JSONB). Typed keys are shown; additional keys pass through unchanged.
+    /// User metadata (JSONB). Only the typed keys are returned.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetAuthSessionInfo200ResponseOrgMemberMetadata : IAdditionalDataHolder, IParsable
@@ -20,8 +20,16 @@ namespace Soenneker.Composio.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("onboarding_platform") is null) { _explicitNullValueOnboardingPlatform = default!; _explicitNullProperties?.Remove("onboarding_platform"); }
             else if (parseNode.GetChildNode("onboarding_platform") is { } nullNodeOnboardingPlatform && nullNodeOnboardingPlatform.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OnboardingPlatform = null;
+            if (parseNode.GetChildNode("onboarding_source") is null) { _explicitNullValueOnboardingSource = default!; _explicitNullProperties?.Remove("onboarding_source"); }
+            else if (parseNode.GetChildNode("onboarding_source") is { } nullNodeOnboardingSource && nullNodeOnboardingSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OnboardingSource = null;
+            if (parseNode.GetChildNode("onboarding_source_submitted_at") is null) { _explicitNullValueOnboardingSourceSubmittedAt = default!; _explicitNullProperties?.Remove("onboarding_source_submitted_at"); }
+            else if (parseNode.GetChildNode("onboarding_source_submitted_at") is { } nullNodeOnboardingSourceSubmittedAt && nullNodeOnboardingSourceSubmittedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OnboardingSourceSubmittedAt = null;
             if (parseNode.GetChildNode("prefers_old_dashboard") is null) { _explicitNullValuePrefersOldDashboard = default!; _explicitNullProperties?.Remove("prefers_old_dashboard"); }
             else if (parseNode.GetChildNode("prefers_old_dashboard") is { } nullNodePrefersOldDashboard && nullNodePrefersOldDashboard.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrefersOldDashboard = null;
+            if (parseNode.GetChildNode("restoredAuthSource") is null) { _explicitNullValueRestoredAuthSource = default!; _explicitNullProperties?.Remove("restoredAuthSource"); }
+            else if (parseNode.GetChildNode("restoredAuthSource") is { } nullNodeRestoredAuthSource && nullNodeRestoredAuthSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RestoredAuthSource = null;
+            if (parseNode.GetChildNode("restoredFromMarketplaceInstall") is null) { _explicitNullValueRestoredFromMarketplaceInstall = default!; _explicitNullProperties?.Remove("restoredFromMarketplaceInstall"); }
+            else if (parseNode.GetChildNode("restoredFromMarketplaceInstall") is { } nullNodeRestoredFromMarketplaceInstall && nullNodeRestoredFromMarketplaceInstall.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RestoredFromMarketplaceInstall = null;
             if (parseNode.GetChildNode("seen_connect_announcement") is null) { _explicitNullValueSeenConnectAnnouncement = default!; _explicitNullProperties?.Remove("seen_connect_announcement"); }
             else if (parseNode.GetChildNode("seen_connect_announcement") is { } nullNodeSeenConnectAnnouncement && nullNodeSeenConnectAnnouncement.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SeenConnectAnnouncement = null;
             if (parseNode.GetChildNode("seen_flow_cli") is null) { _explicitNullValueSeenFlowCli = default!; _explicitNullProperties?.Remove("seen_flow_cli"); }
@@ -30,6 +38,8 @@ namespace Soenneker.Composio.OpenApiClient.Models
             else if (parseNode.GetChildNode("seen_flow_consumer") is { } nullNodeSeenFlowConsumer && nullNodeSeenFlowConsumer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SeenFlowConsumer = null;
             if (parseNode.GetChildNode("seen_flow_developer") is null) { _explicitNullValueSeenFlowDeveloper = default!; _explicitNullProperties?.Remove("seen_flow_developer"); }
             else if (parseNode.GetChildNode("seen_flow_developer") is { } nullNodeSeenFlowDeveloper && nullNodeSeenFlowDeveloper.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SeenFlowDeveloper = null;
+            if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
+            else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -37,9 +47,42 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>Platform the user onboarded on.</summary>
         public global::Soenneker.Composio.OpenApiClient.Models.GetAuthSessionInfo200ResponseOrgMemberMetadataOnboardingPlatform? OnboardingPlatform { get => _explicitNullValueOnboardingPlatform; set { _explicitNullValueOnboardingPlatform = value; AdditionalData?.Remove("onboarding_platform"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("onboarding_platform"); else _explicitNullProperties?.Remove("onboarding_platform"); } }
         private global::Soenneker.Composio.OpenApiClient.Models.GetAuthSessionInfo200ResponseOrgMemberMetadataOnboardingPlatform? _explicitNullValueOnboardingPlatform = default!;
+        /// <summary>What the user answered to &quot;How did you find Composio?&quot; during onboarding.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OnboardingSource { get => _explicitNullValueOnboardingSource; set { _explicitNullValueOnboardingSource = value; AdditionalData?.Remove("onboarding_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("onboarding_source"); else _explicitNullProperties?.Remove("onboarding_source"); } }
+        private string? _explicitNullValueOnboardingSource = default!;
+#nullable restore
+#else
+        public string OnboardingSource { get => _explicitNullValueOnboardingSource; set { _explicitNullValueOnboardingSource = value; AdditionalData?.Remove("onboarding_source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("onboarding_source"); else _explicitNullProperties?.Remove("onboarding_source"); } }
+        private string _explicitNullValueOnboardingSource = default!;
+#endif
+        /// <summary>When `onboarding_source` was saved, as an ISO 8601 timestamp.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OnboardingSourceSubmittedAt { get => _explicitNullValueOnboardingSourceSubmittedAt; set { _explicitNullValueOnboardingSourceSubmittedAt = value; AdditionalData?.Remove("onboarding_source_submitted_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("onboarding_source_submitted_at"); else _explicitNullProperties?.Remove("onboarding_source_submitted_at"); } }
+        private string? _explicitNullValueOnboardingSourceSubmittedAt = default!;
+#nullable restore
+#else
+        public string OnboardingSourceSubmittedAt { get => _explicitNullValueOnboardingSourceSubmittedAt; set { _explicitNullValueOnboardingSourceSubmittedAt = value; AdditionalData?.Remove("onboarding_source_submitted_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("onboarding_source_submitted_at"); else _explicitNullProperties?.Remove("onboarding_source_submitted_at"); } }
+        private string _explicitNullValueOnboardingSourceSubmittedAt = default!;
+#endif
         /// <summary>If true, the user will be redirected to the legacy dashboard at platform.composio.dev.</summary>
         public bool? PrefersOldDashboard { get => _explicitNullValuePrefersOldDashboard; set { _explicitNullValuePrefersOldDashboard = value; AdditionalData?.Remove("prefers_old_dashboard"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prefers_old_dashboard"); else _explicitNullProperties?.Remove("prefers_old_dashboard"); } }
         private bool? _explicitNullValuePrefersOldDashboard = default!;
+        /// <summary>Auth source of the session that recreated the user during a marketplace install resume.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RestoredAuthSource { get => _explicitNullValueRestoredAuthSource; set { _explicitNullValueRestoredAuthSource = value; AdditionalData?.Remove("restoredAuthSource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restoredAuthSource"); else _explicitNullProperties?.Remove("restoredAuthSource"); } }
+        private string? _explicitNullValueRestoredAuthSource = default!;
+#nullable restore
+#else
+        public string RestoredAuthSource { get => _explicitNullValueRestoredAuthSource; set { _explicitNullValueRestoredAuthSource = value; AdditionalData?.Remove("restoredAuthSource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restoredAuthSource"); else _explicitNullProperties?.Remove("restoredAuthSource"); } }
+        private string _explicitNullValueRestoredAuthSource = default!;
+#endif
+        /// <summary>True when the user row was recreated while resuming a marketplace OAuth install.</summary>
+        public bool? RestoredFromMarketplaceInstall { get => _explicitNullValueRestoredFromMarketplaceInstall; set { _explicitNullValueRestoredFromMarketplaceInstall = value; AdditionalData?.Remove("restoredFromMarketplaceInstall"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restoredFromMarketplaceInstall"); else _explicitNullProperties?.Remove("restoredFromMarketplaceInstall"); } }
+        private bool? _explicitNullValueRestoredFromMarketplaceInstall = default!;
         /// <summary>True once the user has dismissed the Composio For You announcement modal in the developer dashboard.</summary>
         public bool? SeenConnectAnnouncement { get => _explicitNullValueSeenConnectAnnouncement; set { _explicitNullValueSeenConnectAnnouncement = value; AdditionalData?.Remove("seen_connect_announcement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seen_connect_announcement"); else _explicitNullProperties?.Remove("seen_connect_announcement"); } }
         private bool? _explicitNullValueSeenConnectAnnouncement = default!;
@@ -52,6 +95,16 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <summary>True once the user has completed the developer onboarding flow.</summary>
         public bool? SeenFlowDeveloper { get => _explicitNullValueSeenFlowDeveloper; set { _explicitNullValueSeenFlowDeveloper = value; AdditionalData?.Remove("seen_flow_developer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seen_flow_developer"); else _explicitNullProperties?.Remove("seen_flow_developer"); } }
         private bool? _explicitNullValueSeenFlowDeveloper = default!;
+        /// <summary>Channel that provisioned the user, set when the user is created (e.g. `stripe_projects`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private string? _explicitNullValueSource = default!;
+#nullable restore
+#else
+        public string Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private string _explicitNullValueSource = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Composio.OpenApiClient.Models.GetAuthSessionInfo200ResponseOrgMemberMetadata"/> and sets the default values.
         /// </summary>
@@ -75,14 +128,19 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "onboarding_platform", n => { var parsed = n.GetEnumValue<global::Soenneker.Composio.OpenApiClient.Models.GetAuthSessionInfo200ResponseOrgMemberMetadataOnboardingPlatform>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOnboardingPlatform = default; _explicitNullProperties?.Remove("onboarding_platform"); AdditionalData["onboarding_platform"] = unknown; } else { OnboardingPlatform = parsed; AdditionalData.Remove("onboarding_platform"); } } },
+                { "onboarding_source", n => { OnboardingSource = n.GetStringValue(); } },
+                { "onboarding_source_submitted_at", n => { OnboardingSourceSubmittedAt = n.GetStringValue(); } },
                 { "prefers_old_dashboard", n => { PrefersOldDashboard = n.GetBoolValue(); } },
+                { "restoredAuthSource", n => { RestoredAuthSource = n.GetStringValue(); } },
+                { "restoredFromMarketplaceInstall", n => { RestoredFromMarketplaceInstall = n.GetBoolValue(); } },
                 { "seen_connect_announcement", n => { SeenConnectAnnouncement = n.GetBoolValue(); } },
                 { "seen_flow_cli", n => { SeenFlowCli = n.GetBoolValue(); } },
                 { "seen_flow_consumer", n => { SeenFlowConsumer = n.GetBoolValue(); } },
                 { "seen_flow_developer", n => { SeenFlowDeveloper = n.GetBoolValue(); } },
+                { "source", n => { Source = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -93,11 +151,16 @@ namespace Soenneker.Composio.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Composio.OpenApiClient.Models.GetAuthSessionInfo200ResponseOrgMemberMetadataOnboardingPlatform>("onboarding_platform", OnboardingPlatform);
+            writer.WriteStringValue("onboarding_source", OnboardingSource);
+            writer.WriteStringValue("onboarding_source_submitted_at", OnboardingSourceSubmittedAt);
             writer.WriteBoolValue("prefers_old_dashboard", PrefersOldDashboard);
+            writer.WriteStringValue("restoredAuthSource", RestoredAuthSource);
+            writer.WriteBoolValue("restoredFromMarketplaceInstall", RestoredFromMarketplaceInstall);
             writer.WriteBoolValue("seen_connect_announcement", SeenConnectAnnouncement);
             writer.WriteBoolValue("seen_flow_cli", SeenFlowCli);
             writer.WriteBoolValue("seen_flow_consumer", SeenFlowConsumer);
             writer.WriteBoolValue("seen_flow_developer", SeenFlowDeveloper);
+            writer.WriteStringValue("source", Source);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

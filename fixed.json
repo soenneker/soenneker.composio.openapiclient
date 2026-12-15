@@ -39705,22 +39705,29 @@
           "seen_connect_announcement": {
             "type": "boolean",
             "description": "True once the user has dismissed the Composio For You announcement modal in the developer dashboard."
+          },
+          "onboarding_source": {
+            "type": "string",
+            "description": "What the user answered to \u0022How did you find Composio?\u0022 during onboarding."
+          },
+          "onboarding_source_submitted_at": {
+            "type": "string",
+            "description": "When \u0060onboarding_source\u0060 was saved, as an ISO 8601 timestamp."
+          },
+          "source": {
+            "type": "string",
+            "description": "Channel that provisioned the user, set when the user is created (e.g. \u0060stripe_projects\u0060)."
+          },
+          "restoredFromMarketplaceInstall": {
+            "type": "boolean",
+            "description": "True when the user row was recreated while resuming a marketplace OAuth install."
+          },
+          "restoredAuthSource": {
+            "type": "string",
+            "description": "Auth source of the session that recreated the user during a marketplace install resume."
           }
         },
-        "additionalProperties": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "number"
-            },
-            {
-              "type": "string"
-            }
-          ]
-        },
-        "description": "User metadata (JSONB). Typed keys are shown; additional keys pass through unchanged."
+        "description": "User metadata (JSONB). Only the typed keys are returned."
       },
       "GetAuthConfigs200ResponseItemsItemToolkit": {
         "required": [
