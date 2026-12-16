@@ -34487,6 +34487,7 @@
           "state",
           "updated_at",
           "disabled_at",
+          "disabled_reason",
           "disabledAt",
           "connectedAccountId",
           "triggerName",
@@ -34561,6 +34562,11 @@
           "disabled_at": {
             "type": "string",
             "description": "ISO 8601 timestamp when the trigger instance was disabled, if applicable",
+            "nullable": true
+          },
+          "disabled_reason": {
+            "type": "string",
+            "description": "Human-readable reason the trigger instance was disabled, if applicable. For an auto-disabled polling trigger this is the provider error from the last failed poll; null when the trigger is not disabled.",
             "nullable": true
           },
           "disabledAt": {

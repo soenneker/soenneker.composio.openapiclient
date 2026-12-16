@@ -29,6 +29,8 @@ namespace Soenneker.Composio.OpenApiClient.Models
             else if (parseNode.GetChildNode("disabled_at") is { } nullNodeDisabled_at && nullNodeDisabled_at.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Disabled_at = null;
             if (parseNode.GetChildNode("disabledAt") is null) { _explicitNullValueDisabledAt = default!; _explicitNullProperties?.Remove("disabledAt"); }
             else if (parseNode.GetChildNode("disabledAt") is { } nullNodeDisabledAt && nullNodeDisabledAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisabledAt = null;
+            if (parseNode.GetChildNode("disabled_reason") is null) { _explicitNullValueDisabledReason = default!; _explicitNullProperties?.Remove("disabled_reason"); }
+            else if (parseNode.GetChildNode("disabled_reason") is { } nullNodeDisabledReason && nullNodeDisabledReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisabledReason = null;
             if (parseNode.GetChildNode("egress_url") is null) { _explicitNullValueEgressUrl = default!; _explicitNullProperties?.Remove("egress_url"); }
             else if (parseNode.GetChildNode("egress_url") is { } nullNodeEgressUrl && nullNodeEgressUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EgressUrl = null;
             if (parseNode.GetChildNode("fallback_reason") is null) { _explicitNullValueFallbackReason = default!; _explicitNullProperties?.Remove("fallback_reason"); }
@@ -126,6 +128,16 @@ namespace Soenneker.Composio.OpenApiClient.Models
 #else
         public string DisabledAt { get => _explicitNullValueDisabledAt; set { _explicitNullValueDisabledAt = value; AdditionalData?.Remove("disabledAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabledAt"); else _explicitNullProperties?.Remove("disabledAt"); } }
         private string _explicitNullValueDisabledAt = default!;
+#endif
+        /// <summary>Human-readable reason the trigger instance was disabled, if applicable. For an auto-disabled polling trigger this is the provider error from the last failed poll; null when the trigger is not disabled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisabledReason { get => _explicitNullValueDisabledReason; set { _explicitNullValueDisabledReason = value; AdditionalData?.Remove("disabled_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabled_reason"); else _explicitNullProperties?.Remove("disabled_reason"); } }
+        private string? _explicitNullValueDisabledReason = default!;
+#nullable restore
+#else
+        public string DisabledReason { get => _explicitNullValueDisabledReason; set { _explicitNullValueDisabledReason = value; AdditionalData?.Remove("disabled_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabled_reason"); else _explicitNullProperties?.Remove("disabled_reason"); } }
+        private string _explicitNullValueDisabledReason = default!;
 #endif
         /// <summary>Delivery URL override for this trigger instance: its events are sent here instead of the project webhook URL, while signing, the payload version and enabled events still come from the project webhook subscription. Null means no override.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -300,12 +312,13 @@ namespace Soenneker.Composio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "connectedAccountId", n => { ConnectedAccountId = n.GetStringValue(); } },
                 { "connected_account_uuid", n => { ConnectedAccountUuid = n.GetStringValue(); } },
                 { "deprecated", n => { Deprecated = n.GetObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetTriggerInstancesActive200ResponseItemsItemDeprecated>(global::Soenneker.Composio.OpenApiClient.Models.GetTriggerInstancesActive200ResponseItemsItemDeprecated.CreateFromDiscriminatorValue); } },
                 { "disabledAt", n => { DisabledAt = n.GetStringValue(); } },
+                { "disabled_reason", n => { DisabledReason = n.GetStringValue(); } },
                 { "egress_url", n => { EgressUrl = n.GetStringValue(); } },
                 { "fallback_reason", n => { FallbackReason = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -339,6 +352,7 @@ namespace Soenneker.Composio.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Composio.OpenApiClient.Models.GetTriggerInstancesActive200ResponseItemsItemDeprecated>("deprecated", Deprecated);
             writer.WriteStringValue("disabled_at", Disabled_at);
             writer.WriteStringValue("disabledAt", DisabledAt);
+            writer.WriteStringValue("disabled_reason", DisabledReason);
             writer.WriteStringValue("egress_url", EgressUrl);
             writer.WriteStringValue("fallback_reason", FallbackReason);
             writer.WriteStringValue("id", Id);
