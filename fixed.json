@@ -8941,6 +8941,16 @@
               }
             }
           },
+          "408": {
+            "description": "Request timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "409": {
             "description": "Conflict",
             "content": {
@@ -8993,6 +9003,16 @@
           },
           "502": {
             "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -9101,6 +9121,16 @@
               }
             }
           },
+          "408": {
+            "description": "Request timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "409": {
             "description": "Conflict",
             "content": {
@@ -9153,6 +9183,16 @@
           },
           "502": {
             "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -9621,6 +9661,16 @@
               }
             }
           },
+          "408": {
+            "description": "Request timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "409": {
             "description": "Conflict",
             "content": {
@@ -9673,6 +9723,16 @@
           },
           "502": {
             "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -9927,6 +9987,16 @@
               }
             }
           },
+          "408": {
+            "description": "Request timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "409": {
             "description": "Conflict",
             "content": {
@@ -9979,6 +10049,16 @@
           },
           "502": {
             "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -10087,6 +10167,16 @@
               }
             }
           },
+          "408": {
+            "description": "Request timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "409": {
             "description": "Conflict",
             "content": {
@@ -10139,6 +10229,16 @@
           },
           "502": {
             "description": "Bad gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -10827,10 +10927,10 @@
           }
         },
         "description": "Deprecated toolkit ID",
+        "deprecated": true,
         "example": {
           "toolkitId": "550e8400-e29b-41d4-a716-446655440000"
-        },
-        "deprecated": true
+        }
       },
       "ToolPricing": {
         "type": "object",
@@ -13638,24 +13738,24 @@
             "type": "string",
             "description": "DEPRECATED: Use GET /api/v3/webhook_subscriptions instead. Legacy project-level webhook URL.",
             "nullable": true,
-            "example": "https://example.com/webhook",
             "deprecated": true,
+            "example": "https://example.com/webhook",
             "x-client-original-format": "uri"
           },
           "event_webhook_url": {
             "type": "string",
             "description": "DEPRECATED: No longer used.",
             "nullable": true,
-            "example": "https://example.com/events",
             "deprecated": true,
+            "example": "https://example.com/events",
             "x-client-original-format": "uri"
           },
           "webhook_secret": {
             "type": "string",
             "description": "DEPRECATED: Use GET /api/v3/webhook_subscriptions instead. Legacy project-level webhook secret.",
             "nullable": true,
-            "example": "whsec_abcdef123456789",
-            "deprecated": true
+            "deprecated": true,
+            "example": "whsec_abcdef123456789"
           },
           "triggers_enabled": {
             "type": "boolean",
@@ -13672,8 +13772,8 @@
           "is_new_webhook": {
             "type": "boolean",
             "description": "Deprecated: Please refer to webhook_version instead. True indicates if the webhook configuration is using the previous new format (V2). False indicates the oldest format (V1)",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "webhook_version": {
             "$ref": "#/components/schemas/GetOrgOwnerProjectByNanoId200ResponseWebhookVersion"
@@ -14488,8 +14588,8 @@
           "is_local_toolkit": {
             "type": "boolean",
             "description": "DEPRECATED: This field is no longer meaningful and will always return false. It was previously used to indicate if a toolkit is specific to the current project.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "auth_config_details": {
             "type": "array",
@@ -14607,8 +14707,8 @@
           "entity_id": {
             "type": "string",
             "description": "Deprecated: please use user_id instead. Entity identifier for multi-entity connected accounts (e.g. multiple repositories, organizations)",
-            "example": "repo-123",
-            "deprecated": true
+            "deprecated": true,
+            "example": "repo-123"
           },
           "user_id": {
             "type": "string",
@@ -14638,8 +14738,8 @@
             "type": "boolean",
             "description": "Deprecated. Enable debug tracing for tool execution (useful for debugging)",
             "nullable": true,
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           }
         }
       },
@@ -14852,8 +14952,8 @@
           "version": {
             "type": "string",
             "description": "DEPRECATED: This parameter will be removed in a future version. Please use toolkit_versions instead.",
-            "example": "latest",
-            "deprecated": true
+            "deprecated": true,
+            "example": "latest"
           },
           "toolkit_versions": {
             "$ref": "#/components/schemas/PostTriggerInstancesBySlugUpsertRequestToolkitVersions"
@@ -15269,8 +15369,8 @@
           "mcp_url": {
             "type": "string",
             "description": "[DEPRECATED] Please use the URL with user_id or connected_account_id query param",
-            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john",
-            "deprecated": true
+            "deprecated": true,
+            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john"
           },
           "toolkits": {
             "type": "array",
@@ -15450,8 +15550,8 @@
             "type": "boolean",
             "description": "Flag indicating if Composio manages authentication. When true, the generated URLs include the include_composio_helper_actions query parameter. DEPRECATED: The include_composio_helper_actions query parameter will be removed in a future version. Switch to Composio Sessions (POST /api/v3/tool_router/session), whose MCP URL includes connection-management tools.",
             "default": false,
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "user_ids": {
             "type": "array",
@@ -15571,8 +15671,8 @@
           "mcp_url": {
             "type": "string",
             "description": "[DEPRECATED] Please use the URL with user_id or connected_account_id query param",
-            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john",
-            "deprecated": true
+            "deprecated": true,
+            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john"
           },
           "toolkits": {
             "type": "array",
@@ -15721,8 +15821,8 @@
           "mcp_url": {
             "type": "string",
             "description": "[DEPRECATED] Please use the URL with user_id or connected_account_id query param",
-            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john",
-            "deprecated": true
+            "deprecated": true,
+            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john"
           },
           "toolkits": {
             "type": "array",
@@ -26129,10 +26229,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+            "x-experimental": true,
             "example": [
               "github"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false,
@@ -26162,10 +26262,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+            "x-experimental": true,
             "example": [
               "github"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false,
@@ -26184,10 +26284,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+            "x-experimental": true,
             "example": [
               "github"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26236,10 +26336,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26266,10 +26366,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26289,10 +26389,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26309,10 +26409,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26339,10 +26439,10 @@
               "$ref": "#/components/schemas/PostToolRouterSessionRequestTagsAnyOf2RequireApprovalItem"
             },
             "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+            "x-experimental": true,
             "example": [
               "destructiveHint"
-            ],
-            "x-experimental": true
+            ]
           }
         }
       },
@@ -26732,10 +26832,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26762,10 +26862,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26785,10 +26885,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -26805,10 +26905,10 @@
               "type": "string"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "GITHUB_DELETE_A_REPOSITORY"
-            ],
-            "x-experimental": true
+            ]
           }
         },
         "additionalProperties": false
@@ -31173,10 +31273,10 @@
               "$ref": "#/components/schemas/PostToolRouterSessionRequestToolsAdditionalPropertiesAnyOf3TagsAnyOf2RequireApprovalItem"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "destructiveHint"
-            ],
-            "x-experimental": true
+            ]
           }
         }
       },
@@ -31511,10 +31611,10 @@
               "$ref": "#/components/schemas/PatchToolRouterSessionBySessionIdRequestToolsAdditionalPropertiesAnyOf3TagsAnyOf2RequireApprovalItem"
             },
             "description": "Tool calls matched here pause until the user approves them. Setting this toolkit\u0027s own list, even an empty one, replaces the session-wide \u0060tags.require_approval\u0060 for its tools.",
+            "x-experimental": true,
             "example": [
               "destructiveHint"
-            ],
-            "x-experimental": true
+            ]
           }
         }
       },
@@ -32189,8 +32289,8 @@
           "is_new_webhook": {
             "type": "boolean",
             "description": "Deprecated: Please refer to webhook_version instead. True indicates if the webhook configuration is using the previous new format (V2). False indicates the oldest format (V1)",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "webhook_version": {
             "$ref": "#/components/schemas/GetAuthSessionInfo200ResponseProjectWebhookVersion"
@@ -33331,24 +33431,24 @@
             "type": "string",
             "description": "DEPRECATED: Use GET /api/v3/webhook_subscriptions instead. Legacy project-level webhook URL.",
             "nullable": true,
-            "example": "https://example.com/webhook",
             "deprecated": true,
+            "example": "https://example.com/webhook",
             "x-client-original-format": "uri"
           },
           "event_webhook_url": {
             "type": "string",
             "description": "DEPRECATED: No longer used.",
             "nullable": true,
-            "example": "https://example.com/events",
             "deprecated": true,
+            "example": "https://example.com/events",
             "x-client-original-format": "uri"
           },
           "webhook_secret": {
             "type": "string",
             "description": "DEPRECATED: Use GET /api/v3/webhook_subscriptions instead. Legacy project-level webhook secret.",
             "nullable": true,
-            "example": "whsec_abcdef123456789",
-            "deprecated": true
+            "deprecated": true,
+            "example": "whsec_abcdef123456789"
           },
           "triggers_enabled": {
             "type": "boolean",
@@ -33365,8 +33465,8 @@
           "is_new_webhook": {
             "type": "boolean",
             "description": "Deprecated: Please refer to webhook_version instead. True indicates if the webhook configuration is using the previous new format (V2). False indicates the oldest format (V1)",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "webhook_version": {
             "$ref": "#/components/schemas/GetOrgProjectList200ResponseDataItemWebhookVersion"
@@ -33494,24 +33594,24 @@
             "type": "string",
             "description": "DEPRECATED: Use GET /api/v3/webhook_subscriptions instead. Legacy project-level webhook URL.",
             "nullable": true,
-            "example": "https://example.com/webhook",
             "deprecated": true,
+            "example": "https://example.com/webhook",
             "x-client-original-format": "uri"
           },
           "event_webhook_url": {
             "type": "string",
             "description": "DEPRECATED: No longer used.",
             "nullable": true,
-            "example": "https://example.com/events",
             "deprecated": true,
+            "example": "https://example.com/events",
             "x-client-original-format": "uri"
           },
           "webhook_secret": {
             "type": "string",
             "description": "DEPRECATED: Use GET /api/v3/webhook_subscriptions instead. Legacy project-level webhook secret.",
             "nullable": true,
-            "example": "whsec_abcdef123456789",
-            "deprecated": true
+            "deprecated": true,
+            "example": "whsec_abcdef123456789"
           },
           "triggers_enabled": {
             "type": "boolean",
@@ -33528,8 +33628,8 @@
           "is_new_webhook": {
             "type": "boolean",
             "description": "Deprecated: Please refer to webhook_version instead. True indicates if the webhook configuration is using the previous new format (V2). False indicates the oldest format (V1)",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "webhook_version": {
             "$ref": "#/components/schemas/GetOrgOwnerProjectList200ResponseDataItemWebhookVersion"
@@ -33843,8 +33943,8 @@
           "is_local_toolkit": {
             "type": "boolean",
             "description": "DEPRECATED: This field is no longer meaningful and will always return false. It was previously used to indicate if a toolkit is specific to the current project.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "no_auth": {
             "type": "boolean",
@@ -34015,7 +34115,12 @@
               "type": "string"
             },
             "description": "Every scope in this auth scheme\u0027s scope catalog. Null when the auth scheme has no scope catalog: not added for this toolkit yet, or the auth scheme has no scopes. An empty array means the catalog has no scopes. GET /api/v3.1/toolkits/{toolkit_slug}/scopes returns each scope\u0027s description and grant conditions.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "Mail.Read",
+              "Mail.Read.Shared",
+              "Mail.ReadWrite"
+            ]
           },
           "deprecated_auth_provider_details": {
             "$ref": "#/components/schemas/GetToolkitsBySlug200ResponseAuthConfigDetailsItemDeprecatedAuthProviderDetails"
@@ -34194,8 +34299,8 @@
           "is_local_toolkit": {
             "type": "boolean",
             "description": "DEPRECATED: This field is no longer meaningful and will always return false. It was previously used to indicate if a toolkit is specific to the current project.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "no_auth": {
             "type": "boolean",
@@ -34680,8 +34785,8 @@
           "mcp_url": {
             "type": "string",
             "description": "[DEPRECATED] Please use the URL with user_id or connected_account_id query param",
-            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john",
-            "deprecated": true
+            "deprecated": true,
+            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john"
           },
           "toolkits": {
             "type": "array",
@@ -34747,20 +34852,20 @@
           "cursor": {
             "type": "string",
             "description": "Command line instruction for Cursor client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor"
           },
           "claude": {
             "type": "string",
             "description": "Command line instruction for Claude client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude"
           },
           "windsurf": {
             "type": "string",
             "description": "Command line instruction for Windsurf client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf"
           }
         },
         "description": "Set of command line instructions for connecting various clients to this MCP server",
@@ -34815,20 +34920,20 @@
           "cursor": {
             "type": "string",
             "description": "Command line instruction for Cursor client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor"
           },
           "claude": {
             "type": "string",
             "description": "Command line instruction for Claude client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude"
           },
           "windsurf": {
             "type": "string",
             "description": "Command line instruction for Windsurf client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf"
           }
         },
         "description": "Set of command line instructions for connecting various clients to this MCP server",
@@ -34857,20 +34962,20 @@
           "cursor": {
             "type": "string",
             "description": "Command line instruction for Cursor client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor"
           },
           "claude": {
             "type": "string",
             "description": "Command line instruction for Claude client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude"
           },
           "windsurf": {
             "type": "string",
             "description": "Command line instruction for Windsurf client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf"
           }
         },
         "description": "Set of command line instructions for connecting various clients to this MCP server",
@@ -34929,8 +35034,8 @@
           "mcp_url": {
             "type": "string",
             "description": "[DEPRECATED] Please use the URL with user_id or connected_account_id query param",
-            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john",
-            "deprecated": true
+            "deprecated": true,
+            "example": "https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john"
           },
           "toolkits": {
             "type": "array",
@@ -35414,6 +35519,7 @@
           "$ref": "#/components/schemas/UserInputResponse"
         },
         "description": "The user\u0027s answers to an \u0060input_required\u0060 response, keyed by the ids in its \u0060input_requests\u0060. Send them by repeating the same call (same tool and arguments) with this field added, along with the response\u0027s \u0060request_state\u0060 if present. An approved call runs; a denied or declined one returns \u0060failed\u0060.",
+        "x-experimental": true,
         "example": {
           "elicit_3f9a1c2b7d4e5f60": {
             "action": "accept",
@@ -35421,8 +35527,7 @@
               "decision": "approve"
             }
           }
-        },
-        "x-experimental": true
+        }
       },
       "PostToolRouterSessionBySessionIdExecuteMetaRequestArguments": {
         "type": "object",
@@ -35443,6 +35548,7 @@
           "$ref": "#/components/schemas/UserInputResponse"
         },
         "description": "The user\u0027s answers to an \u0060input_required\u0060 response, keyed by the ids in its \u0060input_requests\u0060. Send them by repeating the same call (same tool and arguments) with this field added, along with the response\u0027s \u0060request_state\u0060 if present. An approved call runs; a denied or declined one returns \u0060failed\u0060.",
+        "x-experimental": true,
         "example": {
           "elicit_3f9a1c2b7d4e5f60": {
             "action": "accept",
@@ -35450,8 +35556,7 @@
               "decision": "approve"
             }
           }
-        },
-        "x-experimental": true
+        }
       },
       "GetToolRouterSessionBySessionId200ResponseMcp": {
         "required": [
@@ -40742,20 +40847,20 @@
           "cursor": {
             "type": "string",
             "description": "Command line instruction for Cursor client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor"
           },
           "claude": {
             "type": "string",
             "description": "Command line instruction for Claude client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude"
           },
           "windsurf": {
             "type": "string",
             "description": "Command line instruction for Windsurf client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf"
           }
         },
         "description": "Set of command line instructions for connecting various clients to this MCP server",
@@ -40784,20 +40889,20 @@
           "cursor": {
             "type": "string",
             "description": "Command line instruction for Cursor client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client cursor"
           },
           "claude": {
             "type": "string",
             "description": "Command line instruction for Claude client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client claude"
           },
           "windsurf": {
             "type": "string",
             "description": "Command line instruction for Windsurf client setup",
-            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf",
-            "deprecated": true
+            "deprecated": true,
+            "example": "npx @composio/mcp@latest setup \u0022https://backend.composio.dev/v3/mcp/550e8400-e29b-41d4-a716-446655440000?user_id=john\u0022 --client windsurf"
           }
         },
         "description": "Set of command line instructions for connecting various clients to this MCP server",
@@ -44175,8 +44280,8 @@
         ],
         "type": "string",
         "description": "Deprecated: use types. poll for any trigger that polls, even one a webhook wakes; otherwise webhook.",
-        "example": "webhook",
         "deprecated": true,
+        "example": "webhook",
         "x-ms-enum": {
           "name": "GetTriggersTypesBySlug200ResponseType",
           "modelAsString": false,
@@ -46667,8 +46772,8 @@
         ],
         "type": "string",
         "description": "Deprecated: use types. poll for any trigger that polls, even one a webhook wakes; otherwise webhook.",
-        "example": "webhook",
         "deprecated": true,
+        "example": "webhook",
         "x-ms-enum": {
           "name": "GetTriggersTypes200ResponseItemsItemType",
           "modelAsString": false,
@@ -88689,10 +88794,10 @@
             "type": "string"
           },
           "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+          "x-experimental": true,
           "example": [
             "github"
-          ],
-          "x-experimental": true
+          ]
         }
       },
       "additionalProperties": false,
@@ -88722,10 +88827,10 @@
             "type": "string"
           },
           "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+          "x-experimental": true,
           "example": [
             "github"
-          ],
-          "x-experimental": true
+          ]
         }
       },
       "additionalProperties": false,
@@ -88744,10 +88849,10 @@
             "type": "string"
           },
           "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+          "x-experimental": true,
           "example": [
             "github"
-          ],
-          "x-experimental": true
+          ]
         }
       },
       "additionalProperties": false
@@ -88774,10 +88879,10 @@
             "$ref": "#/components/schemas/PatchToolRouterSessionBySessionIdRequestTagsAnyOf2RequireApprovalItem"
           },
           "description": "Tool calls matched here pause until the user approves them. A tool needs approval if its toolkit, the tool itself or any of its tags is listed. A toolkit\u0027s own lists in \u0060tools\u0060 replace the session-wide tag list for that toolkit.",
+          "x-experimental": true,
           "example": [
             "destructiveHint"
-          ],
-          "x-experimental": true
+          ]
         }
       }
     },
