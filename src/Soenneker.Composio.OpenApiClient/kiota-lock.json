@@ -2,7 +2,7 @@
   "descriptionHash": "3C87E79E71E82E991B559A4463DF5D511C2C83450BBB404D8196AED948023E7DECD67C06CCE6BC6A02F26D02B960129576ED3343FB5D96CE7381CAAC32BBF165",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "ComposioOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Composio.OpenApiClient",
