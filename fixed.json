@@ -9317,7 +9317,8 @@
                 "$ref": "#/components/schemas/PatchToolRouterSessionBySessionIdRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
